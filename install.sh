@@ -126,7 +126,8 @@ curl -fsSL "$BASE/checksums.txt" -o "$TMP/checksums.txt"
 curl -fsSL "$BASE/checksums.txt.minisig" -o "$TMP/checksums.txt.minisig"
 
 # Verify the signed manifest with the pinned key before trusting any hash or
-# downloading the binary.
+# downloading the binary. The escaped constant was decoded above; write the two
+# parsed lines separately so minisign receives a real two-line key file.
 printf '%s\n' "$PINNED_KEY_COMMENT" "$PINNED_KEY_PAYLOAD" > "$TMP/release.pub"
 if ! minisign -Vm "$TMP/checksums.txt" -x "$TMP/checksums.txt.minisig" -p "$TMP/release.pub"; then
   echo "Release checksum signature verification failed; refusing installation." >&2
