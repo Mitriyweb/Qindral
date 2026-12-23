@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qindral v0.2.5 synthetic demo source</title>
+<style>body{max-width:900px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#172033;background:#f4f6fa}h1{line-height:1.2}p{color:#586579}.panel{background:#fff;border:1px solid #dce2eb;border-radius:12px;padding:20px;margin:18px 0}pre{overflow:auto;background:#101827;color:#edf3fb;padding:18px;border-radius:9px;font:13px/1.55 ui-monospace,monospace}a{color:#2458a6}code{overflow-wrap:anywhere}.note{border-left:4px solid #c18b35;padding-left:14px}</style>
+</head>
+<body>
+<p><a href="../../index.html#demo">← Back to Qindral demo</a></p>
+<h1>v0.2.5 synthetic source fixture</h1>
+<p>This public example is synthetic and illustrative. It is not a real application and must not be interpreted as evidence of runtime cryptographic use.</p>
+<div class="panel"><h2>Dependency declarations · Cargo.toml</h2><pre>[package]
+name = &quot;positive-fixture&quot;
+version = &quot;0.1.0&quot;
+
+[dependencies]
+rsa = &quot;0.9&quot;
+aes = &quot;0.8&quot;
+ml-kem = &quot;0.2&quot;
+</pre></div>
+<div class="panel"><h2>Source references · src/main.rs</h2><pre>fn main() {
+    let _key = Rsa::generate(2048);
+    let _sig = Ecdsa::sign(&amp;key, message);
+    let _cipher = Aes128::new(key);
+    let _kem = MlKem::generate_keypair();
+    let _dsa = MlDsa::sign(&amp;key, message);
+    let _hash_sig = SlhDsa::sign(&amp;key, message);
+    let _hybrid = &quot;X25519MLKEM768&quot;;
+}
+</pre></div>
+<p class="note">Qindral performs bounded, read-only static analysis. These dependency and API-reference signals do not prove that the algorithms are configured, enabled, or invoked at runtime. The fixture is never executed by Qindral.</p>
+<p><a href="../../reports/v0.2.5-demo.html">Open the generated Qindral HTML report →</a></p>
+</body>
+</html>

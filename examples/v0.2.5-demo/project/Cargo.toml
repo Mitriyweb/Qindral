@@ -1,0 +1,8 @@
+[package]
+name = "positive-fixture"
+version = "0.1.0"
+
+[dependencies]
+rsa = "0.9"
+aes = "0.8"
+ml-kem = "0.2"

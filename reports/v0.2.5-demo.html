@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Qindral scan report</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55;--bg:#f4f6fa;--panel:#fff;--text:#172033;--muted:#586579;--line:#dce2eb;--accent:#2458a6;--code:#eef2f8}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--panel:#121d2e;--text:#edf3fb;--muted:#a7b5c9;--line:#29384d;--accent:#8db9ff;--code:#0b1423}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}main{width:min(1040px,calc(100% - 32px));margin:0 auto;padding:36px 0 64px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin-bottom:8px}h2{font-size:1.25rem;margin-bottom:14px}h3{font-size:1.05rem;margin-bottom:8px;overflow-wrap:anywhere}.muted,.subtle{color:var(--muted)}.header,.summary,.finding,.empty{background:var(--panel);border:1px solid var(--line);border-radius:14px}.header{padding:24px;margin-bottom:20px}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0 0}.meta div,.metric{min-width:0}.meta dt,.metric dt{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.meta dd,.metric dd{margin:3px 0 0;overflow-wrap:anywhere}.summary{padding:22px;margin-bottom:22px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.metric{padding:12px;border:1px solid var(--line);border-radius:10px}.metric dd{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}.summary-note{margin:16px 0 0;color:var(--muted);font-size:.9rem}.findings{display:grid;gap:14px}.finding{padding:20px}.finding-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.severity{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--code);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.severity-critical,.severity-high{border:1px solid #d45a5a}.severity-medium{border:1px solid #c18b35}.severity-low,.severity-info{border:1px solid var(--line)}.finding-title{flex:1;min-width:220px}.finding-title h3{margin:0}.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.details div{min-width:0}.details dt{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.details dd{margin:3px 0 0;overflow-wrap:anywhere}.block{margin-top:16px}.block h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}.block p{margin:0;overflow-wrap:anywhere}.evidence{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px;font: .88rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.limits{margin:6px 0 0;padding-left:22px}.limits li{margin:4px 0}.empty{padding:24px}.empty p{margin:0;color:var(--muted)}footer{margin-top:22px;color:var(--muted);font-size:.82rem}a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+@media(max-width:520px){main{padding-top:18px}.header,.summary,.finding,.empty{padding:16px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header class="header">
+<h1>Qindral scan report</h1>
+<p class="muted">Evidence-backed cryptographic inventory and post-quantum readiness signals.</p>
+<dl class="meta">
+<div><dt>Qindral version</dt><dd>0.2.5</dd></div>
+<div><dt>Report schema</dt><dd>1.0.0</dd></div>
+<div><dt>Scanned target</dt><dd><code>docs/examples/v0.2.5-demo/project</code></dd></div>
+<div><dt>Total findings</dt><dd>10</dd></div>
+</dl>
+</header>
+<section class="summary" aria-labelledby="summary-heading">
+<h2 id="summary-heading">Finding summary</h2>
+<div class="metrics">
+<div class="metric"><dt>Critical</dt><dd>0</dd></div>
+<div class="metric"><dt>High</dt><dd>2</dd></div>
+<div class="metric"><dt>Medium</dt><dd>1</dd></div>
+<div class="metric"><dt>Low</dt><dd>1</dd></div>
+<div class="metric"><dt>Informational</dt><dd>6</dd></div>
+<div class="metric"><dt>Dependency signals</dt><dd>3</dd></div>
+<div class="metric"><dt>API references</dt><dd>7</dd></div>
+<div class="metric"><dt>Metadata observations</dt><dd>0</dd></div>
+<div class="metric"><dt>Confirmed-use signals</dt><dd>0</dd></div>
+<div class="metric"><dt>Runtime observations</dt><dd>0</dd></div>
+</div>
+<p class="summary-note">Counts describe evidence categories only. Qindral does not calculate an aggregate score. Dependency and API-reference signals do not prove that an algorithm is enabled or used at runtime. Review each finding in its project context.</p>
+</section>
+<section aria-labelledby="findings-heading"><h2 id="findings-heading">Findings</h2><div class="findings">
+<article class="finding" aria-labelledby="finding-0">
+<div class="finding-head"><span class="severity severity-low">low</span><div class="finding-title"><h3 id="finding-0">QIN-DEP-RSA — RSA dependency declared</h3></div></div>
+<dl class="details">
+<div><dt>Evidence type</dt><dd>Dependency detected</dd></div>
+<div><dt>Confidence</dt><dd>High</dd></div>
+<div><dt>Detection method</dt><dd>Dependency manifest</dd></div>
+<div><dt>Algorithm</dt><dd>RSA</dd></div>
+<div><dt>Operation role</dt><dd>Key establishment</dd></div>
+<div><dt>Location</dt><dd><code>Cargo.toml:6</code></dd></div>
+</dl>
+<div class="block"><h4>What was observed</h4><p>Matched `rsa` in Cargo.toml:6. This is a dependency signal, not proof of runtime use.</p></div>
+<div class="block"><h4>Evidence</h4><div class="evidence"><code>rsa = &quot;0.9&quot;</code></div></div>
+<div class="block"><h4>Why it matters</h4><p>RSA, finite-field DH, ECDH, and ECDSA are quantum-vulnerable under a sufficiently capable fault-tolerant quantum computer running Shor&#39;s algorithm. Current demonstrations do not break production-sized keys. No definitive date for a cryptographically relevant quantum computer is predicted. For key-establishment uses, assess harvest-now-decrypt-later exposure against data confidentiality lifetime, cryptographic mechanism, and migration feasibility.</p></div>
+<div class="block"><h4>Recommended next step</h4><p>Inventory where RSA is used and plan migration to ML-KEM or hybrid key establishment for confidentiality.</p></div>
+<div class="block"><h4>Limitations</h4><ul class="limits">
+<li>A declared package is not evidence that the algorithm is used or enabled.</li>
+</ul></div>
+</article>
+<article class="finding" aria-labelledby="finding-1">
+<div class="finding-head"><span class="severity severity-info">info</span><div class="finding-title"><h3 id="finding-1">QIN-DEP-AES — AES dependency declared</h3></div></div>
+<dl class="details">
+<div><dt>Evidence type</dt><dd>Dependency detected</dd></div>
+<div><dt>Confidence</dt><dd>Medium</dd></div>
+<div><dt>Detection method</dt><dd>Dependency manifest</dd></div>
+<div><dt>Algorithm</dt><dd>AES</dd></div>
+<div><dt>Operation role</dt><dd>Encryption</dd></div>
+<div><dt>Location</dt><dd><code>Cargo.toml:7</code></dd></div>
+</dl>
+<div class="block"><h4>What was observed</h4><p>Matched `aes` in Cargo.toml:7. This is a dependency signal, not proof of runtime use.</p></div>
+<div class="block"><h4>Evidence</h4><div class="evidence"><code>aes = &quot;0.8&quot;</code></div></div>
+<div class="block"><h4>Why it matters</h4><p>Symmetric ciphers are affected by Grover&#39;s theoretical quadratic speedup, not Shor&#39;s algorithm. Practical resource constraints and data lifetime determine the concern. This assumes a sufficiently capable fault-tolerant quantum computer; current demonstrations do not break production-sized keys, and no definitive date is predicted.</p></div>
+<div class="block"><h4>Recommended next step</h4><p>Confirm the mode and key size; consider AES-256 for long-lived confidentiality.</p></div>
+<div class="block"><h4>Limitations</h4><ul class="limits">
+<li>A declared package is not evidence that the algorithm is used or enabled.</li>
+</ul></div>
+</article>
+<article class="finding" aria-labelledby="finding-2">
+<div class="finding-head"><span class="severity severity-info">info</span><div class="finding-title"><h3 id="finding-2">QIN-DEP-ML-KEM — ML-KEM dependency declared</h3></div></div>
+<dl class="details">
+<div><dt>Evidence type</dt><dd>Dependency detected</dd></div>
+<div><dt>Confidence</dt><dd>High</dd></div>
+<div><dt>Detection method</dt><dd>Dependency manifest</dd></div>
+<div><dt>Algorithm</dt><dd>ML-KEM</dd></div>
+<div><dt>Operation role</dt><dd>Key establishment</dd></div>
+<div><dt>Location</dt><dd><code>Cargo.toml:8</code></dd></div>
+</dl>
+<div class="block"><h4>What was observed</h4><p>Matched `ml-kem` in Cargo.toml:8. This is a dependency signal, not proof of runtime use.</p></div>
+<div class="block"><h4>Evidence</h4><div class="evidence"><code>ml-kem = &quot;0.2&quot;</code></div></div>
+<div class="block"><h4>Why it matters</h4><p>ML-KEM (FIPS 203) is a key-encapsulation mechanism for key establishment, not bulk payload encryption. A declared package does not prove it is used or configured.</p></div>
+<div class="block"><h4>Recommended next step</h4><p>Confirm API use and protocol configuration; ML-KEM does not encrypt bulk payloads by itself.</p></div>
+<div class="block"><h4>Limitations</h4><ul class="limits">
+<li>A declared package is not evidence that the algorithm is used or enabled.</li>
+</ul></div>
+</article>
+<article class="finding" aria-labelledby="finding-3">
+<div class="finding-head"><span class="severity severity-high">high</span><div class="finding-title"><h3 id="finding-3">QIN-SRC-RSA — RSA API reference</h3></div></div>
+<dl class="details">
+<div><dt>Evidence type</dt><dd>API reference detected</dd></div>
+<div><dt>Confidence</dt><dd>Medium</dd></div>
+<div><dt>Detection method</dt><dd>Source pattern</dd></div>
+<div><dt>Algorithm</dt><dd>RSA</dd></div>
+<div><dt>Operation role</dt><dd>Key establishment</dd></div>
+<div><dt>Location</dt><dd><code>src/main.rs:2</code></dd></div>
+</dl>
+<div class="block"><h4>What was observed</h4><p>Matched `rsa::` in src/main.rs:2. This is a API reference signal, not proof of runtime use.</p></div>
+<div class="block"><h4>Evidence</h4><div class="evidence"><code>let _key = Rsa::generate(2048);</code></div></div>
+<div class="block"><h4>Why it matters</h4><p>RSA, finite-field DH, ECDH, and ECDSA are quantum-vulnerable under a sufficiently capable fault-tolerant quantum computer running Shor&#39;s algorithm. Current demonstrations do not break production-sized keys. No definitive date for a cryptographically relevant quantum computer is predicted. For key-establishment uses, assess harvest-now-decrypt-later exposure against data confidentiality lifetime, cryptographic mechanism, and migration feasibility.</p></div>
+<div class="block"><h4>Recommended next step</h4><p>Plan migration to ML-KEM or hybrid key establishment; keep evidence and confirm actual use.</p></div>
+<div class="block"><h4>Limitations</h4><ul class="limits">
+<li>Bounded text heuristic after lightweight comment/string filtering; syntax-aware confirmation and runtime use are not established.</li>
+</ul></div>
+</article>
+<article class="finding" aria-labelledby="finding-4">
+<div class="finding-head"><span class="severity severity-high">high</span><div class="finding-title"><h3 id="finding-4">QIN-SRC-ECDSA — ECDSA API reference</h3></div></div>
+<dl class="details">
+<div><dt>Evidence type</dt><dd>API reference detected</dd></div>
+<div><dt>Confidence</dt><dd>Medium</dd></div>
+<div><dt>Detection method</dt><dd>Source pattern</dd></div>
+<div><dt>Algorithm</dt><dd>ECDSA</dd></div>
+<div><dt>Operation role</dt><dd>Digital signature</dd></div>
+<div><dt>Location</dt><dd><code>src/main.rs:3</code></dd></div>
+</dl>
+<div class="block"><h4>What was observed</h4><p>Matched `ecdsa` in src/main.rs:3. This is a API reference signal, not proof of runtime use.</p></div>
+<div class="block"><h4>Evidence</h4><div class="evidence"><code>let _sig = Ecdsa::sign(&amp;key, message);</code></div></div>
+<div class="block"><h4>Why it matters</h4><p>RSA, finite-field DH, ECDH, and ECDSA are quantum-vulnerable under a sufficiently capable fault-tolerant quantum computer running Shor&#39;s algorithm. Current demonstrations do not break production-sized keys. No definitive date for a cryptographically relevant quantum computer is predicted. For key-establishment uses, assess harvest-now-decrypt-later exposure against data confidentiality lifetime, cryptographic mechanism, and migration feasibility.</p></div>
+<div class="block"><h4>Recommended next step</h4><p>Plan migration to ML-DSA or SLH-DSA for signatures; confirm actual use.</p></div>
+<div class="block"><h4>Limitations</h4><ul class="limits">
+<li>Bounded text heuristic after lightweight comment/string filtering; syntax-aware confirmation and runtime use are not established.</li>
+</ul></div>
+</article>
+<article class="finding" aria-labelledby="finding-5">
+<div class="finding-head"><span class="severity severity-medium">medium</span><div class="finding-title"><h3 id="finding-5">QIN-SRC-AES-128 — AES-128 reference</h3></div></div>
+<dl class="details">
+<div><dt>Evidence type</dt><dd>API reference detected</dd></div>
+<div><dt>Confidence</dt><dd>Medium</dd></div>
+<div><dt>Detection method</dt><dd>Source pattern</dd></div>
+<div><dt>Algorithm</dt><dd>AES-128</dd></div>
+<div><dt>Operation role</dt><dd>Encryption</dd></div>
+<div><dt>Location</dt><dd><code>src/main.rs:4</code></dd></div>
+</dl>
+<div class="block"><h4>What was observed</h4><p>Matched `aes128` in src/main.rs:4. This is a API reference signal, not proof of runtime use.</p></div>
+<div class="block"><h4>Evidence</h4><div class="evidence"><code>let _cipher = Aes128::new(key);</code></div></div>
+<div class="block"><h4>Why it matters</h4><p>Grover&#39;s algorithm gives a theoretical quadratic speedup against symmetric key search, with practical resource caveats. This assumes a sufficiently capable fault-tolerant quantum computer; current demonstrations do not break production-sized keys, and no definitive date is predicted. AES-128 is not a critical vulnerability by default; risk depends on data lifetime and threat model.</p></div>
+<div class="block"><h4>Recommended next step</h4><p>Consider AES-256 for long-lived data based on data lifetime and threat model; do not treat AES-128 as an emergency.</p></div>
+<div class="block"><h4>Limitations</h4><ul class="limits">
+<li>Bounded text heuristic after lightweight comment/string filtering; syntax-aware confirmation and runtime use are not established.</li>
+</ul></div>
+</article>
+<article class="finding" aria-labelledby="finding-6">
+<div class="finding-head"><span class="severity severity-info">info</span><div class="finding-title"><h3 id="finding-6">QIN-SRC-ML-KEM — ML-KEM reference</h3></div></div>
+<dl class="details">
+<div><dt>Evidence type</dt><dd>API reference detected</dd></div>
+<div><dt>Confidence</dt><dd>Medium</dd></div>
+<div><dt>Detection method</dt><dd>Source pattern</dd></div>
+<div><dt>Algorithm</dt><dd>ML-KEM</dd></div>
+<div><dt>Operation role</dt><dd>Key establishment</dd></div>
+<div><dt>Location</dt><dd><code>src/main.rs:5</code></dd></div>
+</dl>
+<div class="block"><h4>What was observed</h4><p>Matched `mlkem` in src/main.rs:5. This is a API reference signal, not proof of runtime use.</p></div>
+<div class="block"><h4>Evidence</h4><div class="evidence"><code>let _kem = MlKem::generate_keypair();</code></div></div>
+<div class="block"><h4>Why it matters</h4><p>ML-KEM (FIPS 203) is a key-establishment mechanism that establishes shared secrets for symmetric keys. It does not encrypt bulk payloads; a symmetric AEAD protects data.</p></div>
+<div class="block"><h4>Recommended next step</h4><p>Confirm key-establishment use and protocol configuration; combine with a symmetric AEAD for payloads.</p></div>
+<div class="block"><h4>Limitations</h4><ul class="limits">
+<li>Bounded text heuristic after lightweight comment/string filtering; syntax-aware confirmation and runtime use are not established.</li>
+</ul></div>
+</article>
+<article class="finding" aria-labelledby="finding-7">
+<div class="finding-head"><span class="severity severity-info">info</span><div class="finding-title"><h3 id="finding-7">QIN-SRC-ML-DSA — ML-DSA reference</h3></div></div>
+<dl class="details">
+<div><dt>Evidence type</dt><dd>API reference detected</dd></div>
+<div><dt>Confidence</dt><dd>Medium</dd></div>
+<div><dt>Detection method</dt><dd>Source pattern</dd></div>
+<div><dt>Algorithm</dt><dd>ML-DSA</dd></div>
+<div><dt>Operation role</dt><dd>Digital signature</dd></div>
+<div><dt>Location</dt><dd><code>src/main.rs:6</code></dd></div>
+</dl>
+<div class="block"><h4>What was observed</h4><p>Matched `mldsa` in src/main.rs:6. This is a API reference signal, not proof of runtime use.</p></div>
+<div class="block"><h4>Evidence</h4><div class="evidence"><code>let _dsa = MlDsa::sign(&amp;key, message);</code></div></div>
+<div class="block"><h4>Why it matters</h4><p>ML-DSA (FIPS 204) is a digital signature algorithm.</p></div>
+<div class="block"><h4>Recommended next step</h4><p>Confirm signing and verification use before claiming signature readiness.</p></div>
+<div class="block"><h4>Limitations</h4><ul class="limits">
+<li>Bounded text heuristic after lightweight comment/string filtering; syntax-aware confirmation and runtime use are not established.</li>
+</ul></div>
+</article>
+<article class="finding" aria-labelledby="finding-8">
+<div class="finding-head"><span class="severity severity-info">info</span><div class="finding-title"><h3 id="finding-8">QIN-SRC-SLH-DSA — SLH-DSA reference</h3></div></div>
+<dl class="details">
+<div><dt>Evidence type</dt><dd>API reference detected</dd></div>
+<div><dt>Confidence</dt><dd>Medium</dd></div>
+<div><dt>Detection method</dt><dd>Source pattern</dd></div>
+<div><dt>Algorithm</dt><dd>SLH-DSA</dd></div>
+<div><dt>Operation role</dt><dd>Digital signature</dd></div>
+<div><dt>Location</dt><dd><code>src/main.rs:7</code></dd></div>
+</dl>
+<div class="block"><h4>What was observed</h4><p>Matched `slhdsa` in src/main.rs:7. This is a API reference signal, not proof of runtime use.</p></div>
+<div class="block"><h4>Evidence</h4><div class="evidence"><code>let _hash_sig = SlhDsa::sign(&amp;key, message);</code></div></div>
+<div class="block"><h4>Why it matters</h4><p>SLH-DSA (FIPS 205) is a stateless hash-based digital signature algorithm.</p></div>
+<div class="block"><h4>Recommended next step</h4><p>Confirm signing and verification use before claiming signature readiness.</p></div>
+<div class="block"><h4>Limitations</h4><ul class="limits">
+<li>Bounded text heuristic after lightweight comment/string filtering; syntax-aware confirmation and runtime use are not established.</li>
+</ul></div>
+</article>
+<article class="finding" aria-labelledby="finding-9">
+<div class="finding-head"><span class="severity severity-info">info</span><div class="finding-title"><h3 id="finding-9">QIN-SRC-HYBRID — Hybrid key-establishment indicator</h3></div></div>
+<dl class="details">
+<div><dt>Evidence type</dt><dd>API reference detected</dd></div>
+<div><dt>Confidence</dt><dd>Low</dd></div>
+<div><dt>Detection method</dt><dd>Source pattern</dd></div>
+<div><dt>Algorithm</dt><dd>hybrid</dd></div>
+<div><dt>Operation role</dt><dd>Key establishment</dd></div>
+<div><dt>Location</dt><dd><code>src/main.rs:8</code></dd></div>
+</dl>
+<div class="block"><h4>What was observed</h4><p>Matched `x25519mlkem768` in src/main.rs:8. This is a API reference signal, not proof of runtime use.</p></div>
+<div class="block"><h4>Evidence</h4><div class="evidence"><code>let _hybrid = &quot;X25519MLKEM768&quot;;</code></div></div>
+<div class="block"><h4>Why it matters</h4><p>Hybrid key establishment combines a classical mechanism with a PQC mechanism. It is reported separately from single-mechanism findings.</p></div>
+<div class="block"><h4>Recommended next step</h4><p>Confirm both mechanisms are actually configured and negotiated.</p></div>
+<div class="block"><h4>Limitations</h4><ul class="limits">
+<li>Bounded text heuristic after lightweight comment/string filtering; syntax-aware confirmation and runtime use are not established.</li>
+</ul></div>
+</article>
+</div></section>
+<footer>Generated locally by Qindral. No source code is uploaded by the scanner. Findings are indicators for engineering review, not a guarantee of security or proof of runtime behavior.</footer>
+</main>
+</body>
+</html>
