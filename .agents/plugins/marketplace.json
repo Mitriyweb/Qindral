@@ -1,0 +1,20 @@
+{
+  "name": "qindral-marketplace",
+  "interface": {
+    "displayName": "Qindral"
+  },
+  "plugins": [
+    {
+      "name": "qindral",
+      "source": {
+        "source": "local",
+        "path": "./plugins/qindral"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer tools"
+    }
+  ]
+}

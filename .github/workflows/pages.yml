@@ -13,7 +13,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate plugin manifests and installation instructions
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Validate manual Skill copy and download behavior
+        run: node tests/test_skill_discovery.js
+      - name: Validate Agent Mode response schema
+        run: python3 -m json.tool schemas/agent-response-v1.schema.json >/dev/null
+      - name: Compile Python test sources
+        run: python3 -m compileall -q tests
+
   deploy:
+    needs: validate
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -30,7 +46,10 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: .
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

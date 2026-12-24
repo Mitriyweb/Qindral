@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "qindral-marketplace",
+  "description": "Qindral's provider-neutral cryptographic inventory and post-quantum readiness Skill.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Qindral",
+    "url": "https://mitriyweb.github.io/Qindral/"
+  },
+  "plugins": [
+    {
+      "name": "qindral",
+      "source": "./plugins/qindral",
+      "description": "Evidence-backed cryptographic inventory and post-quantum readiness analysis through Qindral's local CLI.",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qindral",
+  "version": "1.0.0",
+  "description": "Evidence-backed cryptographic inventory and post-quantum readiness analysis through Qindral's local CLI.",
+  "author": {
+    "name": "Qindral"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Qindral",
+        "shortDescription": "Cryptographic inventory and post-quantum readiness analysis.",
+        "longDescription": "Use Qindral's local CLI to inventory cryptographic signals, inspect evidence and limitations, and review post-quantum readiness. The plugin contains a provider-neutral Agent Skill and does not bundle an MCP server or execute project code.",
+        "developerName": "Qindral",
+        "category": "Developer tools",
+        "capabilities": [
+          "Evidence-backed cryptographic inventory",
+          "Post-quantum readiness analysis",
+          "Machine-readable Agent Mode workflows"
+        ]
+      }
+    }
+  },
+  "license": "Apache-2.0"
+}
