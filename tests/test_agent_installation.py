@@ -55,7 +55,8 @@ class AgentInstallationTests(unittest.TestCase):
         for content in (skill, html, readme):
             self.assertIn("Qindral CLI v0.2.6 or later", content)
         self.assertIn("wait for the CLI update", html)
-        self.assertIn("Agent Mode will not be available until the CLI is updated", readme)
+        self.assertIn("Agent Mode is available with Qindral CLI v0.2.6 or later", readme)
+        self.assertIn("Install the macOS Universal 2 release before using the Skill", readme)
 
     def test_codex_portable_manifest_and_plugin_layout(self) -> None:
         manifest = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
