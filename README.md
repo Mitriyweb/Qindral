@@ -8,7 +8,7 @@ The private repository's publishing script copies the reviewed demo report and s
 
 ## Public Agent Skill
 
-The public website serves the installable, provider-neutral Qindral Skill at `skills/qindral/SKILL.md`, its stable versioned copy at `skills/qindral/v1/SKILL.md`, and the Agent Mode v1 response schema at `schemas/agent-response-v1.schema.json`. The Skill requires Qindral CLI v0.2.6 or later. If the latest public CLI release is older than v0.2.6, the Skill can be installed but Agent Mode will not be available until the CLI is updated. The Skill is documentation for generic agents using the ordinary Qindral CLI; it does not grant permissions or execute commands. The canonical source and privacy checks are maintained with the Qindral product documentation. Users can download `SKILL.md`, copy its complete Markdown contents, or open the raw document without running an installer or terminal command.
+The public website serves the installable, provider-neutral Qindral Skill at `skills/qindral/SKILL.md`, its stable versioned copy at `skills/qindral/v1/SKILL.md`, and the Agent Mode v1 response schema at `schemas/agent-response-v1.schema.json`. The Skill requires Qindral CLI v0.2.6 or later. Agent Mode is available with Qindral CLI v0.2.6 or later. Install the macOS Universal 2 release before using the Skill's Agent Mode examples. The Skill is documentation for generic agents using the ordinary Qindral CLI; it does not grant permissions or execute commands. The canonical source and privacy checks are maintained with the Qindral product documentation. Users can download `SKILL.md`, copy its complete Markdown contents, or open the raw document without running an installer or terminal command.
 
 ## Installing the Qindral Agent Skill
 
