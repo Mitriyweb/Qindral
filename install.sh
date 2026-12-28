@@ -93,7 +93,7 @@ if ! command -v base64 >/dev/null 2>&1 || ! command -v od >/dev/null 2>&1; then
   echo "base64 and od are required to validate the pinned Minisign public key." >&2
   exit 1
 fi
-TMP="$(mktemp -d)"
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/qindral-installer.XXXXXX")"
 # This installer rejects non-Darwin hosts above; macOS base64 supports -D/--decode.
 if ! printf '%s' "$PINNED_KEY_PAYLOAD" | base64 -D > "$TMP/release-key.raw" 2>/dev/null; then
   echo "Pinned Minisign public key payload is not valid base64; refusing installation." >&2
