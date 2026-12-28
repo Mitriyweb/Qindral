@@ -1,0 +1,9 @@
+{
+  "name": "qindral",
+  "version": "1.0.0",
+  "description": "Evidence-backed cryptographic inventory and post-quantum readiness through the Qindral local CLI.",
+  "author": {
+    "name": "Qindral"
+  },
+  "license": "Apache-2.0"
+}

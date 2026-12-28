@@ -1,0 +1,15 @@
+{
+  "name": "qindral",
+  "version": "1.0.0",
+  "description": "Evidence-backed cryptographic inventory and post-quantum readiness through the Qindral local CLI.",
+  "license": "Apache-2.0",
+  "extensions": [
+    "com.openai"
+  ],
+  "skills": [
+    {
+      "name": "qindral",
+      "path": "skills/qindral/SKILL.md"
+    }
+  ]
+}

@@ -54,7 +54,7 @@ class AgentInstallationTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         for content in (skill, html, readme):
             self.assertIn("Qindral CLI v0.2.6 or later", content)
-        self.assertIn("wait for the CLI update", html)
+        self.assertIn("Agent Mode requires Qindral CLI v0.2.6 or later", html)
         self.assertIn("Agent Mode is available with Qindral CLI v0.2.6 or later", readme)
         self.assertIn("Install the macOS Universal 2 release before using the Skill", readme)
 
